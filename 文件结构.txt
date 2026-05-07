@@ -1,0 +1,27 @@
+ev_fleet_scheduling/
+├── main.py
+├── config.py
+├── models/
+│   ├── __init__.py
+│   ├── graph.py
+│   ├── vehicle.py
+│   ├── task.py
+│   └── station.py
+├── strategies/
+│   ├── __init__.py
+│   ├── nearest_first.py
+│   ├── max_weight_first.py
+│   └── regret_insertion.py
+├── simulation/
+│   ├── __init__.py
+│   ├── engine.py
+│   └── generator.py
+├── optimization/
+│   ├── __init__.py
+│   └── gurobi_solver.py
+├── evaluation/
+│   ├── __init__.py
+│   ├── scoring.py
+│   └── comparison.py
+└── visualization/├── __init__.py
+    └── plotter.py

@@ -1,0 +1,234 @@
+[
+    {
+        "id": 1,
+        "source_node": 6,
+        "generation_time": 5.0,
+        "deadline": 125.33692593439818,
+        "weight": 30.455050190275905,
+        "service_time": 10
+    },
+    {
+        "id": 2,
+        "source_node": 7,
+        "generation_time": 5.0,
+        "deadline": 170.10672425474937,
+        "weight": 23.70520897324444,
+        "service_time": 10
+    },
+    {
+        "id": 3,
+        "source_node": 8,
+        "generation_time": 10.0,
+        "deadline": 92.31783492582564,
+        "weight": 74.76360373271679,
+        "service_time": 10
+    },
+    {
+        "id": 4,
+        "source_node": 9,
+        "generation_time": 25.0,
+        "deadline": 131.13808033092735,
+        "weight": 102.09259715906647,
+        "service_time": 10
+    },
+    {
+        "id": 5,
+        "source_node": 10,
+        "generation_time": 50.0,
+        "deadline": 159.5699471843863,
+        "weight": 193.81376595342067,
+        "service_time": 10
+    },
+    {
+        "id": 6,
+        "source_node": 11,
+        "generation_time": 65.0,
+        "deadline": 197.01268662179072,
+        "weight": 26.18993380073931,
+        "service_time": 10
+    },
+    {
+        "id": 7,
+        "source_node": 12,
+        "generation_time": 75.0,
+        "deadline": 239.78421398208678,
+        "weight": 53.27380199459487,
+        "service_time": 10
+    },
+    {
+        "id": 8,
+        "source_node": 13,
+        "generation_time": 80.0,
+        "deadline": 141.38845897060497,
+        "weight": 55.27691523544613,
+        "service_time": 10
+    },
+    {
+        "id": 9,
+        "source_node": 14,
+        "generation_time": 80.0,
+        "deadline": 192.93673595722802,
+        "weight": 68.84282571930126,
+        "service_time": 10
+    },
+    {
+        "id": 10,
+        "source_node": 15,
+        "generation_time": 80.0,
+        "deadline": 144.55694443461886,
+        "weight": 117.68529496848473,
+        "service_time": 10
+    },
+    {
+        "id": 11,
+        "source_node": 16,
+        "generation_time": 85.0,
+        "deadline": 145.16612261127807,
+        "weight": 55.76882267615103,
+        "service_time": 10
+    },
+    {
+        "id": 12,
+        "source_node": 17,
+        "generation_time": 90.0,
+        "deadline": 163.31678017248697,
+        "weight": 33.32803731213627,
+        "service_time": 10
+    },
+    {
+        "id": 13,
+        "source_node": 18,
+        "generation_time": 100.0,
+        "deadline": 171.79942639552394,
+        "weight": 75.9768179088192,
+        "service_time": 10
+    },
+    {
+        "id": 14,
+        "source_node": 19,
+        "generation_time": 105.0,
+        "deadline": 202.47379032949797,
+        "weight": 41.526964268894304,
+        "service_time": 10
+    },
+    {
+        "id": 15,
+        "source_node": 20,
+        "generation_time": 110.0,
+        "deadline": 186.73442581725283,
+        "weight": 114.09190928875893,
+        "service_time": 10
+    },
+    {
+        "id": 16,
+        "source_node": 21,
+        "generation_time": 130.0,
+        "deadline": 205.8484592464802,
+        "weight": 64.87260124679749,
+        "service_time": 10
+    },
+    {
+        "id": 17,
+        "source_node": 22,
+        "generation_time": 135.0,
+        "deadline": 274.64850257641876,
+        "weight": 49.0198317057208,
+        "service_time": 10
+    },
+    {
+        "id": 18,
+        "source_node": 23,
+        "generation_time": 140.0,
+        "deadline": 266.9244021570668,
+        "weight": 53.58261059948645,
+        "service_time": 10
+    },
+    {
+        "id": 19,
+        "source_node": 24,
+        "generation_time": 150.0,
+        "deadline": 261.11489179916833,
+        "weight": 96.87940195272614,
+        "service_time": 10
+    },
+    {
+        "id": 20,
+        "source_node": 25,
+        "generation_time": 150.0,
+        "deadline": 226.20819962756013,
+        "weight": 111.93451446396183,
+        "service_time": 10
+    },
+    {
+        "id": 21,
+        "source_node": 26,
+        "generation_time": 170.0,
+        "deadline": 337.033944148751,
+        "weight": 85.45332842827291,
+        "service_time": 10
+    },
+    {
+        "id": 22,
+        "source_node": 27,
+        "generation_time": 175.0,
+        "deadline": 236.12753433296567,
+        "weight": 71.27128898794416,
+        "service_time": 10
+    },
+    {
+        "id": 23,
+        "source_node": 28,
+        "generation_time": 180.0,
+        "deadline": 248.2158165642623,
+        "weight": 183.48785947399767,
+        "service_time": 10
+    },
+    {
+        "id": 24,
+        "source_node": 29,
+        "generation_time": 195.0,
+        "deadline": 294.0824678547695,
+        "weight": 62.77475791863194,
+        "service_time": 10
+    },
+    {
+        "id": 25,
+        "source_node": 30,
+        "generation_time": 205.0,
+        "deadline": 276.6043088100219,
+        "weight": 170.35444920606284,
+        "service_time": 10
+    },
+    {
+        "id": 26,
+        "source_node": 31,
+        "generation_time": 225.0,
+        "deadline": 290.748126676174,
+        "weight": 136.13110227370098,
+        "service_time": 10
+    },
+    {
+        "id": 27,
+        "source_node": 32,
+        "generation_time": 230.0,
+        "deadline": 293.6133285511099,
+        "weight": 81.39194318904653,
+        "service_time": 10
+    },
+    {
+        "id": 28,
+        "source_node": 33,
+        "generation_time": 235.0,
+        "deadline": 317.6283823058184,
+        "weight": 119.93614608790323,
+        "service_time": 10
+    },
+    {
+        "id": 29,
+        "source_node": 34,
+        "generation_time": 235.0,
+        "deadline": 364.2032328294528,
+        "weight": 181.49883643159882,
+        "service_time": 10
+    }
+]

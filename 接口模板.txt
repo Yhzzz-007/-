@@ -1,0 +1,81 @@
+"""
+algorithm_template.py
+算法组标准接入模板 - 请基于此模板开发你们的策略
+"""
+
+def your_custom_strategy(current_time, idle_vehicles, pending_tasks, stations, graph):
+    """
+    统一的调度算法接口。
+    每当系统中有空闲运力时，引擎会传入当前的全局状态，请求下一步的调度指令。
+    
+    【输入参数说明】
+    :param current_time: float, 当前仿真时间 (例如 135.0 分钟)
+    :param idle_vehicles: list, 当前处于空闲待命状态的车辆对象列表。
+                          (可以通过 v.id, v.current_position, v.battery, v.capacity 获取属性)
+    :param pending_tasks: list, 当前地图上已生成但还没人接的订单对象列表。
+                          (可以通过 t.id, t.location_node, t.weight, t.deadline 获取属性)
+    :param stations: dict, 充电站字典 {station_id: station_object}
+                     (可以通过 s.num_slots 获取总槽位，自己计算排队压力)
+    :param graph: CityGraph 对象, 提供了计算任意两点最短距离的方法
+                  (例如: graph.get_shortest_path_distance(node_A, node_B))
+
+    【输出格式要求】
+    :return: dict, 派单指令字典。
+             格式严格要求为: { 车辆ID: {'action': 'pickup'或'charge', 'target': 任务ID或充电站ID} }
+    """
+    
+    # 最终要返回的指令字典
+    dispatch_commands = {}
+    
+    # ==========================================
+    # ⬇️ 你们的算法逻辑写在这里 ⬇️
+    # ==========================================
+    # 【举例】：写一个极简的随机派单逻辑，只为了说明接口格式
+    
+    if not pending_tasks or not idle_vehicles:
+        return dispatch_commands  # 没有任务或没有空车，直接返回空字典
+
+    # 遍历每一辆空闲的车
+    for vehicle in idle_vehicles:
+        # 1. 判断是否需要充电 (举例: 电量低于20%强制去充电站 1)
+        if vehicle.battery < 20.0:
+            dispatch_commands[vehicle.id] = {
+                'action': 'charge',
+                'target': 1  # 假设让它去 ID 为 1 的充电站
+            }
+            continue
+            
+        # 2. 如果电量健康，就给它派个单 (举例: 简单粗暴地派第一个任务)
+        if pending_tasks:
+            target_task = pending_tasks[0]
+            # 检查载重是否装得下
+            if vehicle.capacity >= target_task.weight:
+                dispatch_commands[vehicle.id] = {
+                    'action': 'pickup',
+                    'target': target_task.id
+                }
+                pending_tasks.pop(0) # 任务被派走，移出待接列表
+
+    # ==========================================
+    # ⬆️ 你们的算法逻辑写到这里 ⬆️
+    # ==========================================
+
+    return dispatch_commands
+
+
+# ==========================================
+# 针对不同算法队友的具体要求：
+# ==========================================
+# 1. 【给做 RL (强化学习) 的同学】：
+#    你的模型 forward 推理过程写在上面的函数里。请把 current_time, idle_vehicles 等参数
+#    转换成你的 State Tensor，然后模型输出 Action，再解析成上述的 dict 格式返回。
+#
+# 2. 【给做 元/超启发式 的同学】：
+#    你可以先在函数里调用基础算子 (Nearest/Regret) 拿到初始解，然后在函数内部迭代 N 次，
+#    得到最优分配后，把当前这一步应该执行的分配写进 dict 返回。
+#
+# 3. 【给做 Gurobi (静态全局最优) 的同学】：
+#    你不需要用这个实时接口！因为你拥有上帝视角。
+#    请你独立写一个脚本，读取我们约定好的 3 套测试数据集 (小、中、大地图)。
+#    用 Gurobi 算完后，告诉我三个数字即可：总成本、总里程、总延误。
+#    我会把这三个极限数据硬编码 (Hardcode) 在 UI 的雷达图最外圈，作为所有动态算法的对标基准线。

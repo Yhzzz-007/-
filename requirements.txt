@@ -1,0 +1,7 @@
+# 核心依赖
+numpy>=1.21.0
+matplotlib>=3.5.0
+
+# 可选依赖（按需安装）
+# stable_baselines3>=2.0.0  # 强化学习 (如需RL_Agent策略)
+# gurobipy>=10.0.0         # Gurobi优化求解器 (如需精确求解)
